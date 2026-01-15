@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calo Hằng Ngày - Phong Cách Thú Y</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #fef3c7, #fef9c3 45%, #ecfccb 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(10px);
+    }
+    .running-dog {
+      position: absolute;
+      bottom: -8px;
+      left: -150px;
+      width: 120px;
+      animation: runAcross 14s linear infinite;
+      filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.25));
+    }
+    .dog-path {
+      position: relative;
+      height: 120px;
+      overflow: hidden;
+    }
+    @keyframes runAcross {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 300px)); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+  <header class="py-10">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col gap-4">
+        <span class="uppercase tracking-[0.3em] text-emerald-700 text-sm font-semibold">Thú y khỏe mạnh</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900">
+          Ứng dụng tính toán Calo tiêu thụ mỗi ngày
+        </h1>
+        <p class="max-w-2xl text-lg text-slate-700">
+          Tính nhanh nhu cầu calo cho nam và nữ dựa trên công thức Mifflin-St Jeor, phù hợp với mục tiêu chăm sóc sức khỏe toàn diện.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="pb-16">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-[1.1fr_0.9fr] gap-10">
+      <section class="glass rounded-3xl p-8">
+        <h2 class="text-2xl font-semibold text-slate-900 mb-6">Nhập thông tin cơ thể</h2>
+        <form id="calorieForm" class="grid gap-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="space-y-2">
+              <span class="text-sm font-medium text-slate-700">Giới tính</span>
+              <select id="gender" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+              </select>
+            </label>
+            <label class="space-y-2">
+              <span class="text-sm font-medium text-slate-700">Tuổi</span>
+              <input id="age" type="number" min="10" max="100" value="25" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" />
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="space-y-2">
+              <span class="text-sm font-medium text-slate-700">Chiều cao (cm)</span>
+              <input id="height" type="number" min="120" max="220" value="170" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" />
+            </label>
+            <label class="space-y-2">
+              <span class="text-sm font-medium text-slate-700">Cân nặng (kg)</span>
+              <input id="weight" type="number" min="35" max="160" value="65" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" />
+            </label>
+          </div>
+          <label class="space-y-2">
+            <span class="text-sm font-medium text-slate-700">Mức độ vận động</span>
+            <select id="activity" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+              <option value="1.2">Ít vận động (1.2)</option>
+              <option value="1.375">Vận động nhẹ (1.375)</option>
+              <option value="1.55" selected>Vận động vừa (1.55)</option>
+              <option value="1.725">Vận động cao (1.725)</option>
+              <option value="1.9">Vận động rất cao (1.9)</option>
+            </select>
+          </label>
+          <button type="submit" class="w-full rounded-xl bg-emerald-600 text-white py-3 font-semibold tracking-wide hover:bg-emerald-700 transition">Tính calo mỗi ngày</button>
+        </form>
+      </section>
+
+      <section class="space-y-6">
+        <div class="glass rounded-3xl p-8">
+          <h2 class="text-2xl font-semibold text-slate-900 mb-4">Kết quả cá nhân</h2>
+          <div class="grid gap-4">
+            <div class="flex items-center justify-between bg-emerald-50 rounded-2xl px-5 py-4">
+              <span class="text-slate-700 font-medium">BMR (chuyển hóa cơ bản)</span>
+              <span id="bmrResult" class="text-2xl font-semibold text-emerald-700">--</span>
+            </div>
+            <div class="flex items-center justify-between bg-amber-50 rounded-2xl px-5 py-4">
+              <span class="text-slate-700 font-medium">TDEE (tổng calo/ngày)</span>
+              <span id="tdeeResult" class="text-2xl font-semibold text-amber-700">--</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-100 rounded-2xl px-5 py-4">
+              <span class="text-slate-700 font-medium">Gợi ý mục tiêu</span>
+              <span id="goalResult" class="text-lg font-semibold text-slate-800">--</span>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-8">
+          <h3 class="text-xl font-semibold text-slate-900 mb-3">Lời khuyên thú y</h3>
+          <p class="text-slate-700 leading-relaxed">
+            Cân bằng dinh dưỡng như chăm sóc thú cưng: đủ năng lượng, uống nước thường xuyên và duy trì vận động phù hợp.
+            Theo dõi calo giúp bạn hiểu rõ cơ thể và tạo thói quen khỏe mạnh dài lâu.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="dog-path">
+    <svg class="running-dog" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M45 55c7-12 21-20 37-20h34c14 0 26 10 27 23l2 19c.4 4-2.8 7.5-6.8 7.5h-12c-4 0-7-2.9-7.7-6.8l-2.1-12H89l-4 19c-1 4.3-4.9 7.4-9.4 7.4H58c-3.9 0-7.2-2.7-7.9-6.5L45 55z" fill="#f97316" />
+      <circle cx="60" cy="42" r="8" fill="#fb923c" />
+      <circle cx="57" cy="40" r="2" fill="#0f172a" />
+      <path d="M130 46l18-10 12 8-16 16-14-14z" fill="#fdba74" />
+      <path d="M72 86l-12 24" stroke="#7c2d12" stroke-width="6" stroke-linecap="round" />
+      <path d="M110 86l12 24" stroke="#7c2d12" stroke-width="6" stroke-linecap="round" />
+      <path d="M90 92l6 22" stroke="#7c2d12" stroke-width="6" stroke-linecap="round" />
+      <path d="M138 78l16 12" stroke="#7c2d12" stroke-width="6" stroke-linecap="round" />
+      <path d="M40 50l-18-8" stroke="#7c2d12" stroke-width="6" stroke-linecap="round" />
+      <path d="M148 40c8 2 14 8 16 16" stroke="#fb923c" stroke-width="8" stroke-linecap="round" />
+    </svg>
+  </section>
+
+  <script>
+    const form = document.getElementById("calorieForm");
+    const bmrResult = document.getElementById("bmrResult");
+    const tdeeResult = document.getElementById("tdeeResult");
+    const goalResult = document.getElementById("goalResult");
+
+    const formatNumber = (value) => new Intl.NumberFormat("vi-VN").format(Math.round(value));
+
+    const calculateCalories = () => {
+      const gender = document.getElementById("gender").value;
+      const age = Number(document.getElementById("age").value);
+      const height = Number(document.getElementById("height").value);
+      const weight = Number(document.getElementById("weight").value);
+      const activity = Number(document.getElementById("activity").value);
+
+      if (!age || !height || !weight) {
+        return;
+      }
+
+      const bmr = gender === "male"
+        ? 10 * weight + 6.25 * height - 5 * age + 5
+        : 10 * weight + 6.25 * height - 5 * age - 161;
+
+      const tdee = bmr * activity;
+
+      bmrResult.textContent = `${formatNumber(bmr)} kcal`;
+      tdeeResult.textContent = `${formatNumber(tdee)} kcal`;
+      goalResult.textContent = `Giữ cân: ${formatNumber(tdee)} kcal · Giảm cân: ${formatNumber(tdee * 0.85)} kcal · Tăng cân: ${formatNumber(tdee * 1.1)} kcal`;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      calculateCalories();
+    });
+
+    calculateCalories();
+  </script>
+</body>
+</html>
